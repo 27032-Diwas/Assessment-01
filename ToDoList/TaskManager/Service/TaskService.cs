@@ -91,4 +91,9 @@ public class TaskService
         this._taskRepository.UpdateTasks(task);
         return SuccessMessages.SuccessfulUpdationOfTask;
     }
+
+    public List<Tasks> GetTasksByPeriod(CalendarOptions calendarOptions, Guid userId)
+    {
+        return this._taskRepository.GetTasksBetweenPeriod(calendarOptions, userId);
+    }
 }

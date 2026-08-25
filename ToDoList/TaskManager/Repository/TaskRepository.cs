@@ -1,4 +1,6 @@
-﻿using ToDoList.TaskManager.Model;
+﻿using System.Linq.Expressions;
+using ToDoList.TaskManager.Enums;
+using ToDoList.TaskManager.Model;
 
 namespace ToDoList.TaskManager.Repository;
 
@@ -54,5 +56,20 @@ public class TaskRepository
         task.TargetDate = updatedTask.TargetDate;
 
         this._jsonFileManager.WriteAll(this._filePath, this._tasks);
+    }
+
+    public List<Tasks> GetTasksBetweenPeriod(CalendarOptions options, Guid userId)
+    {
+        List<Tasks> tasks = new List<Tasks>();
+        switch (options)
+        {
+            case CalendarOptions.Day:
+                return this._tasks.Where(task => task.TargetDate.Date == DateTime.Now.Date && task.UserId.Equals(userId)).ToList();
+            case CalendarOptions.Month:
+                return this._tasks.Where(task => task.TargetDate.Date >= DateTime.Now.Date && task.UserId.Equals(userId) && task.TargetDate.Date <= DateTime.Now.AddMonths(1).Date).ToList();
+            case CalendarOptions.Year:
+                return this._tasks.Where(task => task.TargetDate.Date >= DateTime.Now.Date && task.UserId.Equals(userId) && task.TargetDate.Date <= DateTime.Now.AddYears(1).Date).ToList();
+        }
+        return tasks;
     }
 }

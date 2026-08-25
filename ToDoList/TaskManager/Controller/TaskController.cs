@@ -27,7 +27,7 @@ public class TaskController
             {
                 this._taskView.ClearConsole();
 
-                MainMenu choice = this._taskView.GetMenuChoice<MainMenu>("Welcome", $"{UserPrompts.SelectOption} [ 0 - 4 ]");
+                MainMenu choice = this._taskView.GetMenuChoice<MainMenu>("Welcome", $"{UserPrompts.SelectOption} [ 0 - 5 ]");
 
                 switch (choice)
                 {
@@ -44,6 +44,9 @@ public class TaskController
                         break;
                     case MainMenu.UpdateTask:
                         this.UpdateTask();
+                        break;
+                    case MainMenu.FilterByCalendar:
+                        this.GetTasksByPeriod();
                         break;
                     default:
                         break;
@@ -177,6 +180,19 @@ public class TaskController
             return;
         }
         this._taskView.DisplayErrorMessage(message);
+    }
+
+    public void GetTasksByPeriod()
+    {
+        CalendarOptions choice = this._taskView.GetMenuChoice<CalendarOptions>("Filter Options", $"{UserPrompts.SelectOption} [ 0 - 4 ]");
+        List<Tasks> tasks = this._taskService.GetTasksByPeriod(choice, this._userId);
+
+        if (!tasks.Any())
+        {
+            this._taskView.DisplayErrorMessage("No Task Found");
+            return;
+        }
+        this._taskView.DisplayTask(tasks);
     }
     private Tasks GetTask(List<Tasks> tasks)
     {

@@ -2,7 +2,7 @@
 
 public enum Recurrence
 {
-    Daily,
+    Daily = 1,
     Weekly,
     Monthly,
     Yearly,

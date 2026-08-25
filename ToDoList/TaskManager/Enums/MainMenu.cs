@@ -7,4 +7,5 @@ public enum MainMenu
     ViewTasks,
     UpdateTask,
     RemoveTask,
+    FilterByCalendar,
 }
