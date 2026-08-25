@@ -27,10 +27,10 @@ public class TaskController
             {
                 this._taskView.ClearConsole();
 
-                this._taskView.DisplayMessage($"Welcome\nRecent two Task\n");
+                this._taskView.DisplayMessage($"Welcome\n");
                 this.GetTwoRecentTasks();
 
-                MainMenu choice = this._taskView.GetMenuChoice<MainMenu>("Main Menu", $"{UserPrompts.SelectOption} [ 0 - 5 ]");
+                MainMenu choice = this._taskView.GetMenuChoice<MainMenu>("\nMain Menu", $"{UserPrompts.SelectOption} [ 0 - 5 ]");
 
                 
 
