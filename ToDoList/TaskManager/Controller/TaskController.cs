@@ -6,6 +6,9 @@ using ToDoList.TaskManager.View;
 
 namespace ToDoList.TaskManager.Controller;
 
+/// <summary>
+/// Co-ordinates between view and service.
+/// </summary>
 public class TaskController
 {
     private readonly TaskService _taskService;
@@ -19,6 +22,9 @@ public class TaskController
         this._userId = userId;
     }
 
+    /// <summary>
+    /// Get main menu option and navigate to correct method.
+    /// </summary>
     public void GetMenuOption()
     {
         while (true)
@@ -74,6 +80,9 @@ public class TaskController
         }
     }
 
+    /// <summary>
+    /// Adds task to file.
+    /// </summary>
     public void AddTask()
     {
         string heading = this._taskView.GetHeading();
@@ -101,6 +110,10 @@ public class TaskController
         this._taskView.DisplayErrorMessage(message);
     }
 
+    /// <summary>
+    /// Gets all task from file.
+    /// </summary>
+    /// <returns> List of tasks. </returns>
     public List<Tasks> ViewTasks()
     {
         List<Tasks> tasks = this._taskService.GetAllTasks(this._userId);
@@ -114,6 +127,10 @@ public class TaskController
         return tasks;
     }
 
+    /// <summary>
+    /// Removes task from file.
+    /// </summary>
+    /// <exception cref="OperationCanceledException"></exception>
     public void RemoveTask()
     {
         List<Tasks> tasks = this.ViewTasks();
@@ -139,6 +156,10 @@ public class TaskController
         this._taskView.DisplaySuccessMessage(SuccessMessages.SuccessfulRemovalOfTask);
     }
 
+    /// <summary>
+    /// Update task with new data.
+    /// </summary>
+    /// <exception cref="OperationCanceledException"> Operation cancelled exception. </exception>
     public void UpdateTask()
     {
         List<Tasks> tasks = this.ViewTasks();
@@ -187,6 +208,9 @@ public class TaskController
         this._taskView.DisplayErrorMessage(message);
     }
 
+    /// <summary>
+    /// Gets tasks based on duration.
+    /// </summary>
     public void GetTasksByPeriod()
     {
         CalendarOptions choice = this._taskView.GetMenuChoice<CalendarOptions>("Filter Options", $"{UserPrompts.SelectOption} [ 0 - 4 ]");
@@ -200,6 +224,9 @@ public class TaskController
         this._taskView.DisplayTask(tasks);
     }
 
+    /// <summary>
+    /// Gets recent two tasks.
+    /// </summary>
     public void GetTwoRecentTasks()
     {
         this._taskView.DisplayTask(this._taskService.GetTwoRecentTasks(this._userId));

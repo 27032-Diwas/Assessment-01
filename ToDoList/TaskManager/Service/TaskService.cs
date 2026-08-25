@@ -26,7 +26,7 @@ public class TaskService
     /// <param name="targetDate"> Target date. </param>
     /// <param name="recurrence"> Recurrence type. </param>
     /// <param name="endRecurrenceDate"> Recurrence end date.</param>
-    /// <returns></returns>
+    /// <returns> Success or error message. </returns>
     public string AddTask(Guid userId, string taskHeading, string taskDescription, DateTime targetDate, Recurrence recurrence, DateTime endRecurrenceDate)
     {
         if (!Validation.IsValidTaskHeader(taskHeading))
@@ -77,7 +77,7 @@ public class TaskService
     }
 
     /// <summary>
-    /// Gets all tasks from list.
+    /// Gets all tasks from file.
     /// </summary>
     /// <param name="userId"> User id.</param>
     /// <returns> List of tasks. </returns>
@@ -85,12 +85,21 @@ public class TaskService
     {
         return this._taskRepository.GetAllTasks(userId);
     }
-
+    
+    /// <summary>
+    /// Remove task from the file.
+    /// </summary>
+    /// <param name="taskId"></param>
     public void RemoveTask(Guid taskId)
     {
         this._taskRepository.RemoveTask(taskId);
     }
 
+    /// <summary>
+    /// Updates task with new data.
+    /// </summary>
+    /// <param name="task"> Instance of task. </param>
+    /// <returns> Success or error message. </returns>
     public string UpdateTask(Tasks task)
     {
         if (!Validation.IsValidTaskHeader(task.TaskHeading))
@@ -110,11 +119,22 @@ public class TaskService
         return SuccessMessages.SuccessfulUpdationOfTask;
     }
 
+    /// <summary>
+    /// Gets task based on duration.
+    /// </summary>
+    /// <param name="calendarOptions"> Calendar option instance. </param>
+    /// <param name="userId"> User Id. </param>
+    /// <returns> List of tasks. </returns>
     public List<Tasks> GetTasksByPeriod(CalendarOptions calendarOptions, Guid userId)
     {
         return this._taskRepository.GetTasksBetweenPeriod(calendarOptions, userId);
     }
 
+    /// <summary>
+    /// Gets two recent tasks.
+    /// </summary>
+    /// <param name="userId"> User Id. </param>
+    /// <returns> List of tasks. </returns>
     public List<Tasks> GetTwoRecentTasks(Guid userId)
     {
         return this._taskRepository.GetTwoNearestTasks(userId);
