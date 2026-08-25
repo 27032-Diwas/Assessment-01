@@ -1,7 +1,7 @@
-﻿using ToDoList.TaskManager.Controller;
-using ToDoList.TaskManager.Repository;
-using ToDoList.TaskManager.Service;
-using ToDoList.TaskManager.View;
+﻿using ToDoList.Authentication.Controller;
+using ToDoList.Authentication.Repository;
+using ToDoList.Authentication.Service;
+using ToDoList.Authentication.View;
 
 namespace ToDoList;
 
@@ -9,12 +9,14 @@ public class Program
 {
     public static void Main()
     {
-        JsonRepository jsonRepository = new ();
-        TaskRepository taskRepository = new ("Tasks.json", jsonRepository);
-        TaskService taskService = new (taskRepository);
-        TaskView taskView = new ();
-        TaskController taskController = new (taskService, taskView, Guid.NewGuid());
+        JsonRepository jsonRepository = new();
+        UserRepository userRepository = new("User.json", jsonRepository);
+        UserService userService = new(userRepository);
+        UserView userView = new();
+        UserController userController = new(userView, userService);
 
-        taskController.GetMenuOption();
+        userController.GetMenuOption();
+
+        
     }
 }
