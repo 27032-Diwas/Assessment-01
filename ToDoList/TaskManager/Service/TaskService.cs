@@ -24,11 +24,11 @@ public class TaskService
         {
             return "Invalid Description";
         }
-        else if (!Validation.IsValidTargetDate(targetDate))
+        else if (!Validation.IsValidTargetDate(DateOnly.FromDateTime(targetDate)))
         {
             return "Invalid target date";
         }
-        else if (!Validation.IsValidTargetDate(endRecurrenceDate))
+        else if (!Validation.IsValidTargetDate(DateOnly.FromDateTime(endRecurrenceDate)))
         {
             return "Invalid recurrence date.";
         }
@@ -57,7 +57,7 @@ public class TaskService
         {
             return "Invalid Description";
         }
-        else if (!Validation.IsValidTargetDate(task.TargetDate))
+        else if (!Validation.IsValidTargetDate(DateOnly.FromDateTime(task.TargetDate)))
         {
             return "Invalid target date";
         }

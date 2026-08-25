@@ -20,7 +20,7 @@ public static class UserPrompts
     /// <summary>
     /// Represents the prompt requesting the user to enter employee id.
     /// </summary>
-    public const string GetEmployeeId = "Enter employee id:";
+    public const string GetEmployeeId = "Enter employee id (xyz@gmail.com):";
 
     /// <summary>
     /// Represents the prompt requesting the user to enter password.

@@ -16,5 +16,5 @@ public static class UserPrompts
 
     public const string GetYesOrNo = "Do you want to choose above task [Y/N]:";
 
-    public const string GetSerialNumber = "Enter task's serial number:";
+    public const string GetSerialNumber = "Enter task's number:";
 }

@@ -25,9 +25,9 @@ public class TaskController
         {
             try
             {
-                MainMenu choice = this._taskView.GetMenuChoice<MainMenu>("Welcome", $"{UserPrompts.SelectOption} [ 0 - 4 ]");
-
                 this._taskView.ClearConsole();
+
+                MainMenu choice = this._taskView.GetMenuChoice<MainMenu>("Welcome", $"{UserPrompts.SelectOption} [ 0 - 4 ]");
 
                 switch (choice)
                 {
@@ -51,12 +51,16 @@ public class TaskController
             }
             catch (OperationCanceledException)
             {
-                Console.WriteLine("Process Cancelled");
+                this._taskView.DisplayMessage("Process Cancelled");
             }
 
             catch (InvalidDataException ex)
             {
-                Console.WriteLine(ex.Message);
+                this._taskView.DisplayErrorMessage(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                this._taskView.DisplayErrorMessage(ex.Message);
             }
         }
     }
@@ -114,7 +118,7 @@ public class TaskController
         if (tasks.Count() > 1)
         {
             task = this.GetTask(tasks);
-            this._taskView.DisplayMessage($"Task Heading: {task.TaskHeading}\nTask Description:{task.TaskDescription}\nTarget Date:{task.TargetDate}\nTask Recurrence: {task.TargetRecurrence}");
+            this._taskView.DisplayMessage($"\nTask Heading: {task.TaskHeading}\nTask Description:{task.TaskDescription}\nTarget Date:{task.TargetDate}\nTask Recurrence: {task.TargetRecurrence}\n");
         }
 
         if (!this.GetConfirmation(UserPrompts.GetYesOrNo))

@@ -12,8 +12,14 @@ public static class Validation
         return !string.IsNullOrEmpty(taskHeader) && taskHeader.Length < 50;
     }
 
-    public static bool IsValidTargetDate(DateTime targetDate)
+    public static bool IsValidTargetDate(DateOnly targetDate)
     {
-        return targetDate >= DateTime.Now;
+        DateOnly date = DateOnly.FromDateTime(DateTime.Now);
+        return targetDate >= date;
+    }
+
+    public static bool IsValidRecursionDate(DateOnly recursionDate, DateOnly targetDate)
+    {
+        return recursionDate >= targetDate;
     }
 }

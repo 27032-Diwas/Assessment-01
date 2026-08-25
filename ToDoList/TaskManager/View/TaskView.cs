@@ -84,9 +84,11 @@ public class TaskView
 
     public void DisplayTask(List<Tasks> tasks)
     {
+        int i = 1;
         foreach (Tasks task in tasks)
         {
-            Console.WriteLine($"Task Heading: {task.TaskHeading}\nTask Description:{task.TaskDescription}\nTarget Date:{task.TargetDate}\nTask Recurrence: {task.TargetRecurrence}");
+            Console.WriteLine($"Task:{i++}Task Heading: {task.TaskHeading}\nTask Description:{task.TaskDescription}\nTarget Date:{task.TargetDate}\nTask Recurrence: {task.TargetRecurrence}\n");
+            Console.WriteLine("------------------");
         }
     }
 
@@ -119,10 +121,6 @@ public class TaskView
             ErrorMessages.InvalidDescription);
     }
 
-    /// <summary>
-    /// Gets date from the user.
-    /// </summary>
-    /// <returns> Date as datetime value. </returns>
     public DateTime? GetDate(string prompt, bool isUpdateOperation = false)
     {
         string[] formats = { "dd-MM-yyyy", "dd-MM-yy", "yyyy-MM-dd", "yyyy-MM-dd HH:mm:ss" };
@@ -151,8 +149,8 @@ public class TaskView
                 this.DisplayErrorMessage(ErrorMessages.InvalidDate);
                 continue;
             }
-
-            if (!Validation.IsValidTargetDate(date))
+            DateOnly dateOnly = DateOnly.FromDateTime(date);
+            if (!Validation.IsValidTargetDate(dateOnly))
             {
                 this.DisplayErrorMessage(ErrorMessages.InvalidDate);
                 continue;

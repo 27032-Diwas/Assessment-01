@@ -23,8 +23,6 @@ public class Tasks
 
     public string TaskDescription { get; set; } = string.Empty;
 
-    
-
     public DateTime TargetDate { get; set; }
 
     public Recurrence TargetRecurrence { get; set; }
