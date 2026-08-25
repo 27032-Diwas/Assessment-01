@@ -27,7 +27,12 @@ public class TaskController
             {
                 this._taskView.ClearConsole();
 
-                MainMenu choice = this._taskView.GetMenuChoice<MainMenu>("Welcome", $"{UserPrompts.SelectOption} [ 0 - 5 ]");
+                this._taskView.DisplayMessage($"Welcome\nRecent two Task\n");
+                this.GetTwoRecentTasks();
+
+                MainMenu choice = this._taskView.GetMenuChoice<MainMenu>("Main Menu", $"{UserPrompts.SelectOption} [ 0 - 5 ]");
+
+                
 
                 switch (choice)
                 {
@@ -193,6 +198,11 @@ public class TaskController
             return;
         }
         this._taskView.DisplayTask(tasks);
+    }
+
+    public void GetTwoRecentTasks()
+    {
+        this._taskView.DisplayTask(this._taskService.GetTwoRecentTasks(this._userId));
     }
     private Tasks GetTask(List<Tasks> tasks)
     {

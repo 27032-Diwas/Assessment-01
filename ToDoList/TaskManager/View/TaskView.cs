@@ -87,7 +87,7 @@ public class TaskView
         int i = 1;
         foreach (Tasks task in tasks)
         {
-            Console.WriteLine($"Task:{i++}Task Heading: {task.TaskHeading}\nTask Description:{task.TaskDescription}\nTarget Date:{task.TargetDate}\nTask Recurrence: {task.TargetRecurrence}\n");
+            Console.WriteLine($"Task:{i++}\nTask Heading: {task.TaskHeading}\nTask Description:{task.TaskDescription}\nTarget Date:{task.TargetDate}\nTask Recurrence: {task.TargetRecurrence}\n");
             Console.WriteLine("------------------");
         }
     }
@@ -103,6 +103,11 @@ public class TaskView
         Console.WriteLine("\x1b[3J");
     }
 
+    /// <summary>
+    /// Gets task heading.
+    /// </summary>
+    /// <param name="optional"> Optional or necessary property. </param>
+    /// <returns> Heading as a string. </returns>
     public string GetHeading(bool optional = false)
     {
         return this.GetValidatedInput(
@@ -112,6 +117,11 @@ public class TaskView
             ErrorMessages.InvalidHeader);
     }
 
+    /// <summary>
+    /// Gets task description.
+    /// </summary>
+    /// <param name="optional"> Optional or necessary property. </param>
+    /// <returns> Description as a string. </returns>
     public string GetDescription(bool optional = false)
     {
         return this.GetValidatedInput(
@@ -121,6 +131,13 @@ public class TaskView
             ErrorMessages.InvalidDescription);
     }
 
+    /// <summary>
+    /// Gets date from user.
+    /// </summary>
+    /// <param name="prompt"> Prompt displayed to user. </param>
+    /// <param name="isUpdateOperation"> Update or add operation input. </param>
+    /// <returns> Valid date. </returns>
+    /// <exception cref="OperationCanceledException"> Exception for cancelling operation.</exception>
     public DateTime? GetDate(string prompt, bool isUpdateOperation = false)
     {
         string[] formats = { "dd-MM-yyyy", "dd-MM-yy", "yyyy-MM-dd", "yyyy-MM-dd HH:mm:ss" };

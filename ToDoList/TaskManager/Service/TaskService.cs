@@ -6,6 +6,9 @@ using ToDoList.TaskManager.Repository;
 
 namespace ToDoList.TaskManager.Service;
 
+/// <summary>
+/// Contains all logical part.
+/// </summary>
 public class TaskService
 {
     private readonly TaskRepository _taskRepository;
@@ -14,6 +17,16 @@ public class TaskService
         this._taskRepository = taskRepository;
     }
 
+    /// <summary>
+    /// Adds task to the list.
+    /// </summary>
+    /// <param name="userId"> User Id. </param>
+    /// <param name="taskHeading"> Heading of task. </param>
+    /// <param name="taskDescription"> Description of task. </param>
+    /// <param name="targetDate"> Target date. </param>
+    /// <param name="recurrence"> Recurrence type. </param>
+    /// <param name="endRecurrenceDate"> Recurrence end date.</param>
+    /// <returns></returns>
     public string AddTask(Guid userId, string taskHeading, string taskDescription, DateTime targetDate, Recurrence recurrence, DateTime endRecurrenceDate)
     {
         if (!Validation.IsValidTaskHeader(taskHeading))
@@ -63,6 +76,11 @@ public class TaskService
         return SuccessMessages.SuccessfulAdditionOfTask;
     }
 
+    /// <summary>
+    /// Gets all tasks from list.
+    /// </summary>
+    /// <param name="userId"> User id.</param>
+    /// <returns> List of tasks. </returns>
     public List<Tasks> GetAllTasks(Guid userId)
     {
         return this._taskRepository.GetAllTasks(userId);
@@ -95,5 +113,10 @@ public class TaskService
     public List<Tasks> GetTasksByPeriod(CalendarOptions calendarOptions, Guid userId)
     {
         return this._taskRepository.GetTasksBetweenPeriod(calendarOptions, userId);
+    }
+
+    public List<Tasks> GetTwoRecentTasks(Guid userId)
+    {
+        return this._taskRepository.GetTwoNearestTasks(userId);
     }
 }
