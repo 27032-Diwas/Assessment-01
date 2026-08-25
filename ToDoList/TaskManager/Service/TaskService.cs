@@ -28,10 +28,11 @@ public class TaskService
         {
             return "Invalid target date";
         }
-        else if (!Validation.IsValidTargetDate(DateOnly.FromDateTime(endRecurrenceDate)))
+        else if (!Validation.IsValidRecursionDate(DateOnly.FromDateTime(endRecurrenceDate), DateOnly.FromDateTime(targetDate)))
         {
-            return "Invalid recurrence date.";
+            return "Invalid recurrence date. Recurrence date should be in future";
         }
+
         TimeSpan difference = endRecurrenceDate - targetDate;
         int days = (int)difference.TotalDays;
         while (recurrence.Equals(Recurrence.Daily) & days > 0)

@@ -128,7 +128,7 @@ public class TaskController
         }
 
         this._taskService.RemoveTask(task.TaskId);
-        this._taskView.DisplaySuccessMessage(SuccessMessages.SuccessfulRemovelOfTask);
+        this._taskView.DisplaySuccessMessage(SuccessMessages.SuccessfulRemovalOfTask);
     }
 
     public void UpdateTask()

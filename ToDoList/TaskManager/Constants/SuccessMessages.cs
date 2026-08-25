@@ -6,7 +6,7 @@ public class SuccessMessages
 {
     public const string SuccessfulAdditionOfTask = "TASK ADDED SUCCESSFULLY";
 
-    public const string SuccessfulRemovelOfTask = "TASK REMOVED SUCCESSFULLY";
+    public const string SuccessfulRemovalOfTask = "TASK REMOVED SUCCESSFULLY";
 
     public const string SuccessfulUpdationOfTask = "TASK UPDATED SUCCESSFULLY";
 }
