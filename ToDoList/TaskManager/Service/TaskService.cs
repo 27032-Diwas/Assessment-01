@@ -32,8 +32,33 @@ public class TaskService
         {
             return "Invalid recurrence date.";
         }
+        TimeSpan difference = endRecurrenceDate - targetDate;
+        int days = (int)difference.TotalDays;
+        while (recurrence.Equals(Recurrence.Daily) & days > 0)
+        {
+            targetDate = targetDate.AddDays(1);
+            this._taskRepository.AddTask(new Tasks(Guid.NewGuid(), userId, taskHeading, taskDescription, targetDate, recurrence));
+            days--;
+        }
+        while (recurrence.Equals(Recurrence.Weekly) & days > 0)
+        {
+            targetDate = targetDate.AddDays(7);
+            this._taskRepository.AddTask(new Tasks(Guid.NewGuid(), userId, taskHeading, taskDescription, targetDate, recurrence));
+            days-=7;
+        }
+        while (recurrence.Equals(Recurrence.Monthly) & days > 0)
+        {
+            targetDate = targetDate.AddMonths(1);
+            this._taskRepository.AddTask(new Tasks(Guid.NewGuid(), userId, taskHeading, taskDescription, targetDate, recurrence));
+            days -= (int)(DateTime.Now.AddMonths(1) - DateTime.Now).TotalDays;
+        }
+        while (recurrence.Equals(Recurrence.Yearly) & days > 0)
+        {
+            targetDate = targetDate.AddYears(1);
+            this._taskRepository.AddTask(new Tasks(Guid.NewGuid(), userId, taskHeading, taskDescription, targetDate, recurrence));
+            days -= (int)(DateTime.Now.AddYears(1) - DateTime.Now).TotalDays;
+        }
 
-        this._taskRepository.AddTask(new Tasks(Guid.NewGuid(), userId, taskHeading, taskDescription, targetDate, recurrence));
         return SuccessMessages.SuccessfulAdditionOfTask;
     }
 

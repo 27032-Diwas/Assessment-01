@@ -48,6 +48,7 @@ public class TaskController
                     default:
                         break;
                 }
+                this._taskView.GetAnyKey();
             }
             catch (OperationCanceledException)
             {
